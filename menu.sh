@@ -1,35 +1,58 @@
 #!/bin/bash
-DOMAIN=$(cat /etc/uzztunnel/domain)
-CONFIG=/usr/local/etc/xray/config.json
-DB=/etc/uzztunnel/users.db
-touch "$DB"
+B='\033[1;34m'; P='\033[1;35m'; C='\033[1;36m'; W='\033[1;37m'; N='\033[0m'
+IP=$(curl -s ipv4.icanhazip.com)
+DOM=$(cat /etc/xray/domain 2>/dev/null)
+EXP=$(curl -s https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/ip.txt | grep -w "$IP" | awk '{print $3}')
 
-add_xray() {
-  PROTO=$1; TAG=$2; PATH_WS=$3
-  read -rp "Username: " USER
-  read -rp "Expired (hari): " DAYS
-  UUID=$(cat /proc/sys/kernel/random/uuid)
-  EXP=$(date -d "+$DAYS days" +%Y-%m-%d)
-
-  if [[ "$PROTO" == "trojan" ]]; then
-    CLIENT=$(jq -n --arg p "$UUID" --arg e "$USER" '{password:$p,email:$e}')
-  else
-    CLIENT=$(jq -n --arg id "$UUID" --arg e "$USER" '{id:$id,email:$e}')
-  fi
-
-  jq --arg tag "$TAG" --argjson c "$CLIENT" \
-    '(.inbounds[] | select(.tag==$tag) | .settings.clients) += [$c]' \
-    "$CONFIG" > /tmp/config.json && mv /tmp/config.json "$CONFIG"
-
-  echo "$PROTO $USER $UUID $EXP" >> "$DB"
+create_vmess() {
+  read -p " Username : " user
+  uuid=$(cat /proc/sys/kernel/random/uuid)
+  sed -i '/#vmess$/a\ },{"id": "'$uuid'","alterId": 0,"email": "'$user'"}' /etc/xray/config.json
   systemctl restart xray
+  vmess=$(cat <<EOF
+{"v":"2","ps":"$user","add":"$DOM","port":"443","id":"$uuid","aid":"0","net":"ws","type":"none","host":"$DOM","path":"/vmess","tls":"tls"}
+EOF
+)
+  echo -e "${C}VMess $user${N}"
+  echo "vmess://$(echo -n "$vmess" | base64 -w 0)"
+  read -p "Enter..."
+}
 
-  echo "=== $PROTO ==="
-  echo "User: $USER | Exp: $EXP | Host: $DOMAIN | Port: 443 | Path: $PATH_WS"
-  if [[ "$PROTO" == "vless" ]]; then
-    echo "vless://$UUID@$DOMAIN:443?encryption=none&security=tls&type=ws&host=$DOMAIN&path=%2Fvless#$USER"
-  elif [[ "$PROTO" == "trojan" ]]; then
-    echo "trojan://$UUID@$DOMAIN:443?security=tls&type=ws&host=$DOMAIN&path=%2Ftrojan#$USER"
-  else
-    JSON="{\"v\":\"2\",\"ps\":\"$USER\",\"add\":\"$DOMAIN\",\"port\":\"443\",\"id\":\"$UUID\",\"aid\":\"0\",\"net\":\"ws\",\"host\":\"$DOMAIN\",\"path\":\"/vmess\",\"tls\":\"tls\"}"
-    echo "vmess://$(echo -n "$JSON"
+create_ssh() {
+  read -p " Username : " user
+  read -p " Password : " pass
+  read -p " Masa aktif (hari) : " days
+  exp=$(date -d "+$days days" +%Y-%m-%d)
+  useradd -e "$exp" -s /bin/false -M "$user"
+  echo "$user:$pass" | chpasswd
+  echo -e "${C}SSH $user / $pass expired $exp${N}"
+  echo "Host: $DOM Port: 22,80,443"
+  read -p "Enter..."
+}
+
+while true; do
+  clear
+  echo -e "${P}╔══════════════════════════════════════╗${N}"
+  echo -e "${P}║${B}           U Z Z T U N N E L          ${P}║${N}"
+  echo -e "${P}║${C}      Premium Tunneling Service       ${P}║${N}"
+  echo -e "${P}╚══════════════════════════════════════╝${N}"
+  echo -e " ${W}Domain${N}  : $DOM"
+  echo -e " ${W}IP VPS${N}  : $IP"
+  echo -e " ${W}Expired${N} : $EXP"
+  echo -e "${B}────────────────────────────────────────${N}"
+  echo -e " ${P}[1]${W} Create VMess${N}"
+  echo -e " ${P}[2]${W} Create SSH${N}"
+  echo -e " ${P}[3]${W} Restart Xray${N}"
+  echo -e " ${P}[4]${W} Restart SSH${N}"
+  echo -e " ${P}[0]${W} Exit${N}"
+  echo -e "${B}────────────────────────────────────────${N}"
+  read -p " Pilih menu : " opt
+  case $opt in
+    1) create_vmess ;;
+    2) create_ssh ;;
+    3) systemctl restart xray; echo "Xray restarted"; sleep 1 ;;
+    4) systemctl restart ssh; echo "SSH restarted"; sleep 1 ;;
+    0) exit ;;
+    *) echo "Pilihan salah"; sleep 1 ;;
+  esac
+done
