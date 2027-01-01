@@ -1,6 +1,19 @@
 #!/bin/bash
 set -e
 
+# ===== CEK IP TERDAFTAR =====
+MYIP=$(curl -s ipv4.icanhazip.com)
+EXP_IP=$(curl -s https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/ip.txt | awk -v ip="$MYIP" '$1==ip {print $3}')
+if [[ -z "$EXP_IP" ]]; then
+  echo "IP $MYIP belum terdaftar. Hubungi admin."
+  exit 1
+fi
+if [[ "$(date +%F)" > "$EXP_IP" ]]; then
+  echo "IP $MYIP sudah expired: $EXP_IP"
+  exit 1
+fi
+echo "IP terdaftar: $MYIP | Expired: $EXP_IP"
+
 if [[ $EUID -ne 0 ]]; then
   echo "Jalankan sebagai root: sudo bash install.sh"
   exit 1
