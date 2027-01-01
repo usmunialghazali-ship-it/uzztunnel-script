@@ -7,6 +7,7 @@ EXP=$(curl -s https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunne
 create_vmess() {
   read -p " Username : " user
   uuid=$(cat /proc/sys/kernel/random/uuid)
+    if grep -q "\"email\": \"$user\"" /usr/local/etc/xray/config.json; then echo "User sudah ada!"; return; fi
     sed -i '/#vmess$/a\ {"id": "'$uuid'","alterId":0,"email":"'$user'"},' /usr/local/etc/xray/config.json
   systemctl restart xray
   vmess=$(cat <<EOF
