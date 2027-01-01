@@ -111,3 +111,33 @@ systemctl restart xray nginx
 
 echo "Xray aktif: VLESS/VMess/Trojan WS TLS port 443"
 echo "UUID default: $UUID"
+# ===== SSH + DROPBEAR =====
+grep -qx "/bin/false" /etc/shells || echo "/bin/false" >> /etc/shells
+
+# OpenSSH port 22
+sed -i 's/^#\?Port .*/Port 22/' /etc/ssh/sshd_config
+grep -q "^AllowTcpForwarding" /etc/ssh/sshd_config \
+  && sed -i 's/^AllowTcpForwarding.*/AllowTcpForwarding yes/' /etc/ssh/sshd_config \
+  || echo "AllowTcpForwarding yes" >> /etc/ssh/sshd_config
+grep -q "^PasswordAuthentication" /etc/ssh/sshd_config \
+  && sed -i 's/^PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config \
+  || echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
+
+# Dropbear port 109 & 143
+cat > /etc/default/dropbear <<EOF
+NO_START=0
+DROPBEAR_PORT=109
+DROPBEAR_EXTRA_ARGS="-p 143"
+DROPBEAR_BANNER="/etc/uzztunnel/banner"
+DROPBEAR_RECEIVE_WINDOW=65536
+EOF
+
+cat > /etc/uzztunnel/banner <<EOF
+<center><b>UzzTunnel</b></center>
+<center>No Torrent - No Spam - No Multi Login</center>
+EOF
+
+systemctl enable ssh dropbear
+systemctl restart ssh dropbear
+
+echo "SSH aktif: OpenSSH 22, Dropbear 109 & 143"
