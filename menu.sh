@@ -8,7 +8,7 @@ create_vmess() {
   read -p " Username : " user
   uuid=$(cat /proc/sys/kernel/random/uuid)
     if grep -q "\"email\": \"$user\"" /usr/local/etc/xray/config.json; then echo "User sudah ada!"; return; fi
-    sed -i '/#vmess$/a\ {"id": "'$uuid'","alterId":0,"email":"'$user'"},' /usr/local/etc/xray/config.json
+        sed -i '/#vmess$/a ,{"id": "'$uuid'","alterId":0,"email":"'$user'"}' /usr/local/etc/xray/config.json
   systemctl restart xray
   vmess=$(cat <<EOF
 {"v":"2","ps":"$user","add":"$DOM","port":"443","id":"$uuid","aid":"0","net":"ws","type":"none","host":"$DOM","path":"/vmess","tls":"tls"}
@@ -22,7 +22,7 @@ create_vless() {
   read -p " Username : " user
   uuid=$(cat /proc/sys/kernel/random/uuid)
   if grep -q "\"email\": \"$user\"" /usr/local/etc/xray/config.json; then echo "User sudah ada!"; return; fi
-  sed -i "/#vless/a {\"id\": \"$uuid\", \"email\": \"$user\"}," /usr/local/etc/xray/config.json
+      sed -i "/#vless/a ,{\"id\": \"$uuid\", \"email\": \"$user\"}" /usr/local/etc/xray/config.json
   systemctl restart xray
   echo -e "${C}VLESS $user${N}"
   echo "vless://$uuid@$DOM:443?encryption=none&security=tls&type=ws&host=$DOM&path=%2Fvless#$user"
@@ -32,7 +32,7 @@ create_trojan() {
   read -p " Username : " user
   uuid=$(cat /proc/sys/kernel/random/uuid)
   if grep -q "\"email\": \"$user\"" /usr/local/etc/xray/config.json; then echo "User sudah ada!"; return; fi
-  sed -i "/#trojan/a {\"password\": \"$uuid\", \"email\": \"$user\"}," /usr/local/etc/xray/config.json
+      sed -i "/#trojan/a ,{\"password\": \"$uuid\", \"email\": \"$user\"}" /usr/local/etc/xray/config.json
   systemctl restart xray
   echo -e "${C}Trojan $user${N}"
   echo "trojan://$uuid@$DOM:443?security=tls&type=ws&host=$DOM&path=%2Ftrojan#$user"
