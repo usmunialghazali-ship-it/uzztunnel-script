@@ -18,6 +18,26 @@ EOF
   echo "vmess://$(echo -n "$vmess" | base64 -w 0)"
   read -p "Enter..."
 }
+create_vless() {
+  read -p " Username : " user
+  uuid=$(cat /proc/sys/kernel/random/uuid)
+  if grep -q "\"email\": \"$user\"" /usr/local/etc/xray/config.json; then echo "User sudah ada!"; return; fi
+  sed -i "/#vless/a {\"id\": \"$uuid\", \"email\": \"$user\"}," /usr/local/etc/xray/config.json
+  systemctl restart xray
+  echo -e "${C}VLESS $user${N}"
+  echo "vless://$uuid@$DOM:443?encryption=none&security=tls&type=ws&host=$DOM&path=%2Fvless#$user"
+  read -p "Enter..."
+}
+create_trojan() {
+  read -p " Username : " user
+  uuid=$(cat /proc/sys/kernel/random/uuid)
+  if grep -q "\"email\": \"$user\"" /usr/local/etc/xray/config.json; then echo "User sudah ada!"; return; fi
+  sed -i "/#trojan/a {\"password\": \"$uuid\", \"email\": \"$user\"}," /usr/local/etc/xray/config.json
+  systemctl restart xray
+  echo -e "${C}Trojan $user${N}"
+  echo "trojan://$uuid@$DOM:443?security=tls&type=ws&host=$DOM&path=%2Ftrojan#$user"
+  read -p "Enter..."
+}
 
 create_ssh() {
   read -p " Username : " user
@@ -42,17 +62,20 @@ while true; do
   echo -e " ${W}Expired${N} : $EXP"
   echo -e "${B}────────────────────────────────────────${N}"
   echo -e " ${P}[1]${W} Create VMess${N}"
-  echo -e " ${P}[2]${W} Create SSH${N}"
-  echo -e " ${P}[3]${W} Restart Xray${N}"
-  echo -e " ${P}[4]${W} Restart SSH${N}"
-  echo -e " ${P}[0]${W} Exit${N}"
-  echo -e "${B}────────────────────────────────────────${N}"
+echo -e " ${P}[2]${W} Create VLESS${N}"
+echo -e " ${P}[3]${W} Create Trojan${N}"
+echo -e " ${P}[4]${W} Create SSH${N}"
+echo -e " ${P}[5]${W} Restart Xray${N}"
+echo -e " ${P}[6]${W} Restart SSH${N}"
+echo -e " ${P}[0]${W} Exit${N}"
   read -p " Pilih menu : " opt
   case $opt in
     1) create_vmess ;;
-    2) create_ssh ;;
-    3) systemctl restart xray; echo "Xray restarted"; sleep 1 ;;
-    4) systemctl restart ssh; echo "SSH restarted"; sleep 1 ;;
+    2) create_vless ;;
+3) create_trojan ;;
+    4) create_ssh ;;
+    5) systemctl restart xray; echo "Xray restarted"; sleep 1 ;;
+    6) systemctl restart ssh; echo "SSH restarted"; sleep 1 ;;
     0) exit ;;
     *) echo "Pilihan salah"; sleep 1 ;;
   esac
