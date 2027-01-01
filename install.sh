@@ -141,3 +141,8 @@ systemctl enable ssh dropbear
 systemctl restart ssh dropbear
 
 echo "SSH aktif: OpenSSH 22, Dropbear 109 & 143"
+# ===== MENU =====
+wget -O /usr/local/bin/menu https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/menu.sh
+chmod +x /usr/local/bin/menu
+
+echo "Install selesai. Ketik: menu"
