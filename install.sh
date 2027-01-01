@@ -40,6 +40,8 @@ mkdir -p /etc/uzztunnel
 echo "$DOMAIN" > /etc/uzztunnel/domain
 
 export DEBIAN_FRONTEND=noninteractive
+# Fix mirror Biznet mati, balikin ke mirror resmi Debian
+grep -rl "biznetgio" /etc/apt/ 2>/dev/null | xargs -r sed -i 's|mirror.biznetgio.com|deb.debian.org|g'
 apt-get update -y
 apt-get install -y curl wget unzip zip jq socat cron \
   nginx dropbear openvpn easy-rsa iptables-persistent \
