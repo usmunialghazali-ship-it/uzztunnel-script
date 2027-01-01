@@ -7,7 +7,7 @@ EXP=$(curl -s https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunne
 create_vmess() {
   read -p " Username : " user
   uuid=$(cat /proc/sys/kernel/random/uuid)
-  sed -i '/#vmess$/a\ },{"id": "'$uuid'","alterId": 0,"email": "'$user'"}' /etc/xray/config.json
+    sed -i '/#vmess$/a\ {"id": "'$uuid'","alterId":0,"email":"'$user'"},' /usr/local/etc/xray/config.json
   systemctl restart xray
   vmess=$(cat <<EOF
 {"v":"2","ps":"$user","add":"$DOM","port":"443","id":"$uuid","aid":"0","net":"ws","type":"none","host":"$DOM","path":"/vmess","tls":"tls"}
