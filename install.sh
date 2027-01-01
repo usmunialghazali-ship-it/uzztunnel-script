@@ -61,19 +61,33 @@ curl -s https://get.acme.sh | sh -s email="admin@$DOMAIN"
 
 UUID=$(cat /proc/sys/kernel/random/uuid)
 echo "$UUID" > /etc/uzztunnel/uuid
+mkdir -p /etc/xray
+echo "$DOMAIN" > /etc/xray/domain
 
 cat > /usr/local/etc/xray/config.json <<EOF
 {
   "log": {"loglevel": "warning"},
   "inbounds": [
-    {"tag":"vless-ws","listen":"127.0.0.1","port":10001,"protocol":"vless",
-     "settings":{"clients":[{"id":"$UUID","email":"default"}],"decryption":"none"},
+    {"tag":"vless-ws","listen":"127.0.0.1","port":10001,
+     "protocol":"vless",
+     "settings":{"clients":[
+#vless
+{"id":"$UUID","email":"default"}
+],"decryption":"none"},
      "streamSettings":{"network":"ws","wsSettings":{"path":"/vless"}}},
-    {"tag":"vmess-ws","listen":"127.0.0.1","port":10002,"protocol":"vmess",
-     "settings":{"clients":[{"id":"$UUID","email":"default"}]},
+    {"tag":"vmess-ws","listen":"127.0.0.1","port":10002,
+     "protocol":"vmess",
+     "settings":{"clients":[
+#vmess
+{"id":"$UUID","alterId":0,"email":"default"}
+]},
      "streamSettings":{"network":"ws","wsSettings":{"path":"/vmess"}}},
-    {"tag":"trojan-ws","listen":"127.0.0.1","port":10003,"protocol":"trojan",
-     "settings":{"clients":[{"password":"$UUID","email":"default"}]},
+    {"tag":"trojan-ws","listen":"127.0.0.1","port":10003,
+     "protocol":"trojan",
+     "settings":{"clients":[
+#trojan
+{"password":"$UUID","email":"default"}
+]},
      "streamSettings":{"network":"ws","wsSettings":{"path":"/trojan"}}}
   ],
   "outbounds": [{"protocol":"freedom","tag":"direct"}]
