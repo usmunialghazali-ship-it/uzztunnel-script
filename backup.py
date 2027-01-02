@@ -15,7 +15,7 @@ def kirim_telegram(path):
 print("=== BACKUP / RESTORE ===")
 print("[1] Backup")
 print("[2] Restore")
-opt=input("Pilih: ").strip()
+import sys; opt="1" if "--auto" in sys.argv else input("Pilih: ").strip()
 if opt=="1":
     name="/root/backup-uzztunnel-"+datetime.datetime.now().strftime("%Y%m%d-%H%M%S")+".tar.gz"
     with tarfile.open(name,"w:gz") as t:
