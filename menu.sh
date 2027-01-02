@@ -51,6 +51,24 @@ create_ssh() {
   read -p "Enter..."
 }
 
+bot_menu(){
+ clear
+ echo -e " ${P}[1]${W} Start Bot${N}"
+ echo -e " ${P}[2]${W} Stop Bot${N}"
+ echo -e " ${P}[3]${W} Restart Bot${N}"
+ echo -e " ${P}[4]${W} Status Bot${N}"
+ echo -e " ${P}[5]${W} Log Bot${N}"
+ echo -e " ${P}[0]${W} Kembali${N}"
+ read -p " Pilih menu : " b
+ case $b in
+  1) systemctl start tgbot ;;
+  2) systemctl stop tgbot ;;
+  3) systemctl restart tgbot ;;
+  4) systemctl status tgbot --no-pager ;;
+  5) journalctl -u tgbot -n 30 --no-pager ;;
+ esac
+ read -p " Enter untuk kembali..."
+}
 while true; do
   clear
   echo -e "${P}╔══════════════════════════════════════╗${N}"
@@ -67,6 +85,7 @@ echo -e " ${P}[3]${W} Create Trojan${N}"
 echo -e " ${P}[4]${W} Create SSH${N}"
 echo -e " ${P}[5]${W} Restart Xray${N}"
 echo -e " ${P}[6]${W} Restart SSH${N}"
+echo -e " ${P}[7]${W} Telegram Bot${N}"
 echo -e " ${P}[0]${W} Exit${N}"
   read -p " Pilih menu : " opt
   case $opt in
@@ -76,7 +95,8 @@ echo -e " ${P}[0]${W} Exit${N}"
     4) create_ssh ;;
     5) systemctl restart xray; echo "Xray restarted"; sleep 1 ;;
     6) systemctl restart ssh; echo "SSH restarted"; sleep 1 ;;
-    0) exit ;;
+    7) bot_menu ;;
+0) exit ;;
     *) echo "Pilihan salah"; sleep 1 ;;
   esac
 done

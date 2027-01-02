@@ -174,4 +174,17 @@ echo "SSH aktif: OpenSSH 22, Dropbear 109 & 143"
 wget -O /usr/local/bin/menu https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/menu.sh
 chmod +x /usr/local/bin/menu
 
+# ===== TELEGRAM BOT =====
+wget -O /usr/local/bin/tgbot.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/tgbot.py
+wget -O /etc/systemd/system/tgbot.service https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/tgbot.service
+chmod +x /usr/local/bin/tgbot.py
+mkdir -p /etc/xray
+if [ ! -f /etc/xray/telegram.conf ]; then
+ read -p "Token Bot Telegram: " TGTOKEN
+ read -p "ID Telegram Admin: " TGADMIN
+ printf "TOKEN=%s\nADMIN=%s\n" "$TGTOKEN" "$TGADMIN" > /etc/xray/telegram.conf
+ chmod 600 /etc/xray/telegram.conf
+fi
+systemctl daemon-reload
+systemctl enable --now tgbot
 echo "Install selesai. Ketik: menu"

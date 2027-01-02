@@ -1,0 +1,8 @@
+[Unit]
+Description=Telegram Bot
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/tgbot.py
+Restart=always
+[Install]
+WantedBy=multi-user.target
