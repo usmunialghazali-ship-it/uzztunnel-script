@@ -71,34 +71,40 @@ bot_menu(){
 }
 while true; do
   clear
-  echo -e "${P}╔══════════════════════════════════════╗${N}"
-  echo -e "${P}║${B}           U Z Z T U N N E L          ${P}║${N}"
-  echo -e "${P}║${C}      Premium Tunneling Service       ${P}║${N}"
-  echo -e "${P}╚══════════════════════════════════════╝${N}"
-  echo -e " ${W}Domain${N}  : $DOM"
-  echo -e " ${W}IP VPS${N}  : $IP"
-  echo -e " ${W}Expired${N} : $EXP"
-  echo -e "${B}────────────────────────────────────────${N}"
-  echo -e " ${P}[1]${W} Create VMess${N}"
-echo -e " ${P}[2]${W} Create VLESS${N}"
-echo -e " ${P}[3]${W} Create Trojan${N}"
-echo -e " ${P}[4]${W} Create SSH${N}"
-echo -e " ${P}[5]${W} Restart Xray${N}"
-echo -e " ${P}[6]${W} Restart SSH${N}"
-echo -e " ${P}[7]${W} Telegram Bot${N}"
-echo -e " ${P}[8]${W} Lock/Unlock Akun${N}"
-echo -e " ${P}[0]${W} Exit${N}"
+  line=$(printf '═%.0s' $(seq 1 42))
+  echo -e "${P}╔${line}╗${N}"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "        U Z Z T U N N E L"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "     Premium Tunneling Service"
+  echo -e "${P}╠${line}╣${N}"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "Domain  : $DOM"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "IP VPS  : $IP"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "Expired : $EXP"
+  echo -e "${P}╠${line}╣${N}"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[1] Create VMess"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[2] Create VLESS"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[3] Create Trojan"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[4] Create SSH"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[5] Restart Xray"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[6] Restart SSH"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[7] Telegram Bot"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[8] Lock/Unlock Akun"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[9] Delete User"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[10] Backup/Restore"
+  printf "${P}║${N} %-40s ${P}║${N}\n" "[0] Exit"
+  echo -e "${P}╚${line}╝${N}"
   read -p " Pilih menu : " opt
   case $opt in
     1) create_vmess ;;
     2) create_vless ;;
-3) create_trojan ;;
+    3) create_trojan ;;
     4) create_ssh ;;
     5) systemctl restart xray; echo "Xray restarted"; sleep 1 ;;
     6) systemctl restart ssh; echo "SSH restarted"; sleep 1 ;;
     7) bot_menu ;;
-8) python3 /usr/local/bin/lock.py; read -p "Enter..." ;;
-0) exit ;;
+    8) python3 /usr/local/bin/lock.py; read -p "Enter..." ;;
+    9) python3 /usr/local/bin/delete.py; read -p "Enter..." ;;
+    10) echo "Backup/Restore belum dibuat"; sleep 1 ;;
+    0) exit ;;
     *) echo "Pilihan salah"; sleep 1 ;;
   esac
 done
