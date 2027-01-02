@@ -152,14 +152,20 @@ grep -q "^PasswordAuthentication" /etc/ssh/sshd_config \
 cat > /etc/default/dropbear <<EOF
 NO_START=0
 DROPBEAR_PORT=109
-DROPBEAR_EXTRA_ARGS="-p 143"
+DROPBEAR_EXTRA_ARGS="-p 143 -b /etc/uzztunnel/banner"
 DROPBEAR_BANNER="/etc/uzztunnel/banner"
 DROPBEAR_RECEIVE_WINDOW=65536
 EOF
 
 cat > /etc/uzztunnel/banner <<EOF
-<center><b>UzzTunnel</b></center>
-<center>No Torrent - No Spam - No Multi Login</center>
+--- UZZ STORE VPN ---
+! TERM OF SERVICE !
+NO SPAM
+NO DDOS
+NO HACKING AND CARDING
+NO TORRENT!!
+NO MULTI LOGIN!!
+ORDER / SUPPORT WA: 085964078601
 EOF
 
 systemctl enable ssh dropbear
