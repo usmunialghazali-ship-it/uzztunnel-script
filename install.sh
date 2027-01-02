@@ -99,10 +99,6 @@ EOF
 cat > /etc/nginx/conf.d/uzztunnel.conf <<EOF
 server {
     listen 80;
-    server_name $DOMAIN;
-    return 301 https://\$host\$request_uri;
-}
-server {
     listen 443 ssl http2;
     server_name $DOMAIN;
     ssl_certificate /etc/uzztunnel/cert.pem;
