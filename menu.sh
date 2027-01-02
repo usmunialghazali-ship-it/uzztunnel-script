@@ -86,6 +86,7 @@ echo -e " ${P}[4]${W} Create SSH${N}"
 echo -e " ${P}[5]${W} Restart Xray${N}"
 echo -e " ${P}[6]${W} Restart SSH${N}"
 echo -e " ${P}[7]${W} Telegram Bot${N}"
+echo -e " ${P}[8]${W} Lock/Unlock Akun${N}"
 echo -e " ${P}[0]${W} Exit${N}"
   read -p " Pilih menu : " opt
   case $opt in
@@ -96,6 +97,7 @@ echo -e " ${P}[0]${W} Exit${N}"
     5) systemctl restart xray; echo "Xray restarted"; sleep 1 ;;
     6) systemctl restart ssh; echo "SSH restarted"; sleep 1 ;;
     7) bot_menu ;;
+8) python3 /usr/local/bin/lock.py; read -p "Enter..." ;;
 0) exit ;;
     *) echo "Pilihan salah"; sleep 1 ;;
   esac
