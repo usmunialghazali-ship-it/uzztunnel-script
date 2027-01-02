@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+import re
+from datetime import datetime, timedelta
+now = datetime.now()
+seen = {}
+for line in open('/var/log/xray/access.log', errors='ignore'):
+    m = re.match(r'(\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2}).*from ([\d.]+):.*\[(.*?) >>.*email: (\S+)', line)
+    if not m: continue
+    t = datetime.strptime(m.group(1), '%Y/%m/%d %H:%M:%S')
+    if now - t <= timedelta(minutes=5):
+        seen[(m.group(4), m.group(2))] = (m.group(3), t)
+print('=== USER ONLINE (5 menit terakhir) ===')
+if not seen: print('Tidak ada user online')
+for (user, ip), (proto, t) in sorted(seen.items()):
+    print(f'{user:15} {ip:18} {proto:12} {t:%H:%M:%S}')

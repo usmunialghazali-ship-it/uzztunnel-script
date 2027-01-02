@@ -101,6 +101,7 @@ while true; do
   printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "[8] Lock/Unlock Akun"
   printf "${P}║${N} ${R}%-40s${N} ${P}║${N}\n" "[9] Delete User"
   printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "[10] Backup/Restore"
+  printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "[11] Check User Online"
   printf "${P}║${N} ${R}%-40s${N} ${P}║${N}\n" "[0] Exit"
   echo -e "${P}╚${line}╝${N}"
   read -p " Pilih menu : " opt
@@ -115,7 +116,8 @@ while true; do
     8) python3 /usr/local/bin/lock.py; read -p "Enter..." ;;
     9) python3 /usr/local/bin/delete.py; read -p "Enter..." ;;
     10) python3 /usr/local/bin/backup.py; read -p "Enter..." ;;
-    0) exit ;;
+    11) clear; cek-online; read -p "Enter..." ;;
+0) exit ;;
     *) echo "Pilihan salah"; sleep 1 ;;
   esac
 done

@@ -182,7 +182,8 @@ wget -O /usr/local/bin/delete.py https://raw.githubusercontent.com/usmunialghaza
 wget -O /usr/local/bin/backup.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/backup.py
 wget -O /usr/local/bin/cek-user https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/cek-user
 wget -O /usr/local/bin/cek-iplimit https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/cek-iplimit
-chmod +x /usr/local/bin/cek-user /usr/local/bin/cek-iplimit
+wget -O /usr/local/bin/cek-online https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/cek-online
+chmod +x /usr/local/bin/cek-user /usr/local/bin/cek-iplimit /usr/local/bin/cek-online
 (crontab -l 2>/dev/null | grep -vE "cek-user|cek-iplimit|backup.py --auto"; echo "* * * * * python3 /usr/local/bin/cek-user >> /var/log/cek-user.log 2>&1"; echo "* * * * * python3 /usr/local/bin/cek-iplimit >> /var/log/cek-iplimit.log 2>&1"; echo "0 0 * * * python3 /usr/local/bin/backup.py --auto >> /var/log/backup-uzztunnel.log 2>&1") | crontab -
 # ===== TELEGRAM BOT =====
 wget -O /usr/local/bin/tgbot.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/tgbot.py
