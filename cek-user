@@ -1,0 +1,32 @@
+#!/usr/bin/python3
+import subprocess, json, os, datetime
+DB="/etc/xray/users.db"; CFG="/usr/local/etc/xray/config.json"
+USAGE="/etc/xray/usage.db"; today=datetime.date.today().isoformat()
+usage={}
+if os.path.exists(USAGE):
+ for l in open(USAGE):
+  if ":" in l:
+   u,v=l.strip().rsplit(":",1); usage[u]=int(v)
+out=subprocess.run(["/usr/local/bin/xray","api","statsquery","--server=127.0.0.1:10085","-pattern","user>>>","-reset"],capture_output=True,text=True).stdout
+try: stats=json.loads(out).get("stat",[])
+except: stats=[]
+for s in stats:
+ u=s["name"].split(">>>")[1]; usage[u]=usage.get(u,0)+int(s.get("value",0))
+with open(USAGE,"w") as f:
+ for u,v in usage.items(): f.write(f"{u}:{v}\n")
+remove=[]
+if os.path.exists(DB):
+ for l in open(DB):
+  p=l.strip().split(":")
+  if len(p)!=6: continue
+  proto,user,uuid,exp,lip,quota=p
+  if exp<today or (int(quota)>0 and usage.get(user,0)>=int(quota)*1024**3):
+   remove.append(user); print("HAPUS",user,"exp",exp,"pakai",usage.get(user,0))
+if remove:
+ lines=open(CFG).readlines()
+ lines=[l for l in lines if not any(f'"email": "{u}"' in l or f'"email":"{u}"' in l for u in remove)]
+ open(CFG,"w").writelines(lines)
+ lines=[l for l in open(DB) if l.strip().split(":")[1] not in remove]
+ open(DB,"w").writelines(lines)
+ subprocess.run(["/usr/bin/systemctl","restart","xray"])
+ print("Xray restart, terhapus:",remove)

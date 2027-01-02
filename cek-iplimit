@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+import re, subprocess
+from datetime import datetime, timedelta
+DB="/etc/xray/users.db"; CFG="/usr/local/etc/xray/config.json"
+LOG="/var/log/xray/access.log"; LOCKED="/etc/xray/locked.db"
+ILOG="/var/log/xray/iplimit.log"; WINDOW=180
+users={}
+for l in open(DB):
+    p=l.strip().split(":")
+    if len(p)>=5 and p[4].isdigit() and int(p[4])>0:
+        users[p[1]]=(p[0],int(p[4]))
+try: locked={l.strip().split(":")[1] for l in open(LOCKED) if ":" in l}
+except: locked=set()
+since=datetime.now()-timedelta(seconds=WINDOW)
+ips={}
+try: lines=open(LOG).readlines()
+except: lines=[]
+for l in lines:
+    try: t=datetime.strptime(l[:19],"%Y/%m/%d %H:%M:%S")
+    except: continue
+    if t<since: continue
+    m=re.search(r'(\d+\.\d+\.\d+\.\d+):\d+ accepted',l)
+    e=re.search(r'email: (\S+)',l)
+    if m and e and m.group(1)!="127.0.0.1":
+        ips.setdefault(e.group(1),set()).add(m.group(1))
+bad=[u for u,s in ips.items() if u in users and u not in locked and len(s)>users[u][1]]
+if bad:
+    ls=open(CFG).readlines()
+    ls=[l for l in ls if not any(f'"email":"{u}"' in l or f'"email": "{u}"' in l for u in bad)]
+    open(CFG,"w").writelines(ls)
+    now=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(LOCKED,"a") as f:
+        for u in bad: f.write(f"{users[u][0]}:{u}:{now}:{len(ips[u])}IP\n")
+    with open(ILOG,"a") as f:
+        for u in bad: f.write(f"{now} KUNCI {u} limit {users[u][1]} terdeteksi {len(ips[u])} IP: {','.join(sorted(ips[u]))}\n")
+    subprocess.run(["/usr/bin/systemctl","restart","xray"])
+    print("Dikunci:",bad)
