@@ -29,8 +29,9 @@ def create(p,u,d):
  else:
   insert('#trojan',f'{{"password": "{i}", "email": "{u}"}},')
   link=f'trojan://{i}@{DOM}:443?security=tls&type=ws&host={DOM}&path=%2Ftrojan#{u}'
+ link80='vmess://'+base64.b64encode(v.replace('"443"','"80"').replace('"tls": "tls"','"tls": ""').encode()).decode() if p=='vmess' else link.replace(':443?',':80?').replace('security=tls','security=none')
  save(p,u,i,e); restart()
- return f'{p.upper()} {u}\nExp: {e}\n{link}'
+ return f'{p.upper()} {u}\nExp: {e}\nPort 443 (TLS):\n{link}\n\nPort 80 (Non-TLS):\n{link80}'
 def ssh(u,pw,d):
  if exists(u): return 'User sudah ada'
  e=exp(d)

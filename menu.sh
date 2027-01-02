@@ -16,7 +16,11 @@ create_vmess() {
 EOF
 )
   echo -e "${C}VMess $user${N}"
+  echo "Port 443 (TLS):"
   echo "vmess://$(echo -n "$vmess" | base64 -w 0)"
+  echo "Port 80 (Non-TLS):"
+  vmess80=$(echo "$vmess" | sed 's/"port":"443"/"port":"80"/;s/"tls":"tls"/"tls":""/')
+  echo "vmess://$(echo -n "$vmess80" | base64 -w 0)"
   read -p "Enter..."
 }
 create_vless() {
@@ -26,7 +30,10 @@ create_vless() {
       sed -i "/#vless/a {\"id\": \"$uuid\", \"email\": \"$user\"}," /usr/local/etc/xray/config.json
   systemctl restart xray
   echo -e "${C}VLESS $user${N}"
+  echo "Port 443 (TLS):"
   echo "vless://$uuid@$DOM:443?encryption=none&security=tls&type=ws&host=$DOM&path=%2Fvless#$user"
+  echo "Port 80 (Non-TLS):"
+  echo "vless://$uuid@$DOM:80?encryption=none&security=none&type=ws&host=$DOM&path=%2Fvless#$user"
   read -p "Enter..."
 }
 create_trojan() {
@@ -36,7 +43,10 @@ create_trojan() {
       sed -i "/#trojan/a {\"password\": \"$uuid\", \"email\": \"$user\"}," /usr/local/etc/xray/config.json
   systemctl restart xray
   echo -e "${C}Trojan $user${N}"
+  echo "Port 443 (TLS):"
   echo "trojan://$uuid@$DOM:443?security=tls&type=ws&host=$DOM&path=%2Ftrojan#$user"
+  echo "Port 80 (Non-TLS):"
+  echo "trojan://$uuid@$DOM:80?security=none&type=ws&host=$DOM&path=%2Ftrojan#$user"
   read -p "Enter..."
 }
 
