@@ -1,5 +1,6 @@
 #!/bin/bash
 B='\033[1;34m'; P='\033[1;35m'; C='\033[1;36m'; W='\033[1;37m'; N='\033[0m'
+R='\033[1;31m'; G='\033[1;32m'; Y='\033[1;33m'
 IP=$(curl -s ipv4.icanhazip.com)
 DOM=$(cat /etc/xray/domain 2>/dev/null)
 EXP=$(curl -s https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/ip.txt | grep -w "$IP" | awk '{print $3}')
@@ -73,24 +74,24 @@ while true; do
   clear
   line=$(printf '═%.0s' $(seq 1 42))
   echo -e "${P}╔${line}╗${N}"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "        U Z Z T U N N E L"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "     Premium Tunneling Service"
+  printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "        U Z Z T U N N E L"
+  printf "${P}║${N} ${Y}%-40s${N} ${P}║${N}\n" "     Premium Tunneling Service"
   echo -e "${P}╠${line}╣${N}"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "Domain  : $DOM"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "IP VPS  : $IP"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "Expired : $EXP"
+  printf "${P}║${N} ${G}%-40s${N} ${P}║${N}\n" "Domain  : $DOM"
+  printf "${P}║${N} ${C}${C}%-40s${N}${N} ${P}║${N}\n" "IP VPS  : $IP"
+  printf "${P}║${N} ${R}%-40s${N} ${P}║${N}\n" "Expired : $EXP"
   echo -e "${P}╠${line}╣${N}"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[1] Create VMess"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[2] Create VLESS"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[3] Create Trojan"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[4] Create SSH"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[5] Restart Xray"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[6] Restart SSH"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[7] Telegram Bot"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[8] Lock/Unlock Akun"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[9] Delete User"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[10] Backup/Restore"
-  printf "${P}║${N} %-40s ${P}║${N}\n" "[0] Exit"
+  printf "${P}║${N} ${Y}%-40s${N} ${P}║${N}\n" "[1] Create VMess"
+  printf "${P}║${N} ${Y}%-40s${N} ${P}║${N}\n" "[2] Create VLESS"
+  printf "${P}║${N} ${Y}%-40s${N} ${P}║${N}\n" "[3] Create Trojan"
+  printf "${P}║${N} ${Y}%-40s${N} ${P}║${N}\n" "[4] Create SSH"
+  printf "${P}║${N} ${G}%-40s${N} ${P}║${N}\n" "[5] Restart Xray"
+  printf "${P}║${N} ${G}%-40s${N} ${P}║${N}\n" "[6] Restart SSH"
+  printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "[7] Telegram Bot"
+  printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "[8] Lock/Unlock Akun"
+  printf "${P}║${N} ${R}%-40s${N} ${P}║${N}\n" "[9] Delete User"
+  printf "${P}║${N} ${C}%-40s${N} ${P}║${N}\n" "[10] Backup/Restore"
+  printf "${P}║${N} ${R}%-40s${N} ${P}║${N}\n" "[0] Exit"
   echo -e "${P}╚${line}╝${N}"
   read -p " Pilih menu : " opt
   case $opt in

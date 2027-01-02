@@ -173,6 +173,7 @@ echo "SSH aktif: OpenSSH 22, Dropbear 109 & 143"
 # ===== MENU =====
 wget -O /usr/local/bin/menu https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/menu.sh
 chmod +x /usr/local/bin/menu
+grep -q UZZ_MENU ~/.bashrc || echo 'if [ -z "$UZZ_MENU" ]; then export UZZ_MENU=1; menu; fi' >> ~/.bashrc
 
 wget -O /usr/local/bin/lock.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/lock.py
 wget -O /usr/local/bin/delete.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/delete.py
