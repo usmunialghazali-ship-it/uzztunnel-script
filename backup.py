@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 import tarfile, os, glob, subprocess, datetime
 FILES=["/usr/local/etc/xray/config.json","/etc/xray/domain","/etc/xray/users.db","/etc/xray/locked.db","/etc/xray/usage.db","/etc/xray/telegram.conf"]
+def kirim_telegram(path):
+    conf={}
+    try:
+        for line in open("/etc/xray/telegram.conf"):
+            if "=" in line:
+                k,v=line.strip().split("=",1); conf[k]=v.strip().strip('"').strip("'")
+    except: pass
+    if not conf.get("TOKEN") or not conf.get("ADMIN"):
+        print("Telegram belum disetting, backup hanya di VPS"); return
+    r=subprocess.run(["curl","-s","-F","chat_id="+conf["ADMIN"],"-F","document=@"+path,"-F","caption=Backup UZZTUNNEL "+os.path.basename(path),"https://api.telegram.org/bot"+conf["TOKEN"]+"/sendDocument"],capture_output=True,text=True)
+    print("Terkirim ke Telegram" if '"ok":true' in r.stdout else "Gagal kirim ke Telegram")
 print("=== BACKUP / RESTORE ===")
 print("[1] Backup")
 print("[2] Restore")
@@ -11,7 +22,7 @@ if opt=="1":
         for f in FILES:
             if os.path.exists(f): t.add(f)
     print("Backup tersimpan:",name)
-    print("Catatan: file ini berisi token bot, jangan dibagikan")
+    kirim_telegram(name)
 elif opt=="2":
     lst=sorted(glob.glob("/root/backup-uzztunnel-*.tar.gz"))
     if not lst: raise SystemExit("Tidak ada file backup di /root")
