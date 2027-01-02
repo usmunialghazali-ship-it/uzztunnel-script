@@ -103,7 +103,7 @@ while true; do
     7) bot_menu ;;
     8) python3 /usr/local/bin/lock.py; read -p "Enter..." ;;
     9) python3 /usr/local/bin/delete.py; read -p "Enter..." ;;
-    10) echo "Backup/Restore belum dibuat"; sleep 1 ;;
+    10) python3 /usr/local/bin/backup.py; read -p "Enter..." ;;
     0) exit ;;
     *) echo "Pilihan salah"; sleep 1 ;;
   esac

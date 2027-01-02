@@ -176,6 +176,7 @@ chmod +x /usr/local/bin/menu
 
 wget -O /usr/local/bin/lock.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/lock.py
 wget -O /usr/local/bin/delete.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/delete.py
+wget -O /usr/local/bin/backup.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/backup.py
 # ===== TELEGRAM BOT =====
 wget -O /usr/local/bin/tgbot.py https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/tgbot.py
 wget -O /etc/systemd/system/tgbot.service https://raw.githubusercontent.com/usmunialghazali-ship-it/uzztunnel-script/main/tgbot.service
